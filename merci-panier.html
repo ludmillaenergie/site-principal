@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merci | Ludmilla Énergie</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap');
+  :root{ --noir:#09070a; --noir-2:#120e13; --or:#c8a96e; --or-clair:#e2caa0; --ivoire:#f3ead9; --ivoire-dim:#cfc3ab; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; color:var(--ivoire); font-family:'Raleway',sans-serif; min-height:100vh;
+    background: radial-gradient(120% 60% at 50% 0%, rgba(200,169,110,0.10), transparent 60%), linear-gradient(180deg,var(--noir) 0%,var(--noir-2) 100%); }
+  .conteneur{ max-width:620px; margin:0 auto; padding:80px 24px 90px; text-align:center; }
+  .eyebrow{ font-size:11px; letter-spacing:3.5px; text-transform:uppercase; color:var(--or); opacity:.85; margin-bottom:14px; }
+  h1{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:42px; color:var(--or-clair); margin:0 0 16px; }
+  p{ font-size:15px; line-height:1.8; opacity:.92; }
+  .liste{ text-align:left; margin:30px 0 10px; }
+  .art{ border:1px solid rgba(200,169,110,.28); border-radius:14px; padding:16px 18px; margin-bottom:10px; }
+  .art .nom{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:20px; color:var(--or-clair); }
+  .art .etat{ font-size:13px; color:var(--ivoire-dim); margin-top:4px; line-height:1.6; }
+  .art a.dl{ display:inline-block; margin-top:8px; color:#1a1410; background:var(--or); text-decoration:none; padding:8px 18px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; }
+  .petit{ font-size:13px; opacity:.7; margin-top:26px; }
+  .retour{ display:inline-block; margin-top:34px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ivoire-dim); text-decoration:none; opacity:.7; }
+</style>
+</head>
+<body>
+<div class="conteneur">
+  <div class="eyebrow">Ludmilla Énergie</div>
+  <h1>Merci</h1>
+  <p>Ton paiement est bien passé. Voici ce qui t'attend. Tu recevras aussi un email avec tout ce qu'il faut, à l'adresse utilisée pour payer.</p>
+  <div class="liste" id="liste"></div>
+  <p class="petit">Si tu ne vois rien arriver dans quelques minutes, regarde dans tes courriers indésirables, ou réponds simplement à un de mes emails.</p>
+  <a class="retour" href="/">Retour au site</a>
+</div>
+<script>
+/* Adresse du Worker « panier ». À remplacer par l'adresse réelle une fois le Worker déployé. */
+const WORKER_URL = 'https://panier-noel.ludmillaenergie.workers.dev';
+const ETATS = {
+  oracle: "Ton code d'accès arrive par email, dans un message séparé.",
+  guide: "Ton guide arrive par email, dans un message séparé.",
+};
+(async function(){
+  const id = new URLSearchParams(location.search).get('session_id');
+  const liste = document.getElementById('liste');
+  try { localStorage.removeItem('panierNoel'); } catch(e){}
+  if (!id) return;
+  try {
+    const r = await fetch(WORKER_URL + '/recapitulatif?session_id=' + encodeURIComponent(id));
+    if (!r.ok) return;
+    const d = await r.json();
+    (d.articles || []).forEach(a => {
+      const bloc = document.createElement('div'); bloc.className = 'art';
+      const nom = document.createElement('div'); nom.className = 'nom'; nom.textContent = a.nom; bloc.appendChild(nom);
+      if (a.lien) {
+        const lien = document.createElement('a'); lien.className = 'dl'; lien.textContent = 'Télécharger';
+        lien.href = a.lien; lien.target = '_blank'; lien.rel = 'noopener'; bloc.appendChild(lien);
+      } else {
+        const e = document.createElement('div'); e.className = 'etat'; e.textContent = ETATS[a.type] || ''; bloc.appendChild(e);
+      }
+      liste.appendChild(bloc);
+    });
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
