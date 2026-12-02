@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon panier | Ludmilla Énergie</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap');
+  :root{ --noir:#09070a; --noir-2:#120e13; --or:#c8a96e; --or-clair:#e2caa0; --ivoire:#f3ead9; --ivoire-dim:#cfc3ab; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; color:var(--ivoire); font-family:'Raleway',sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, rgba(200,169,110,0.10), transparent 60%), linear-gradient(180deg,var(--noir) 0%,var(--noir-2) 100%); min-height:100vh; }
+  .conteneur{ max-width:680px; margin:0 auto; padding:60px 24px 90px; }
+  .retour{ font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ivoire-dim); text-decoration:none; opacity:.6; }
+  .retour:hover{ opacity:1; color:var(--or-clair); }
+  header{ text-align:center; margin:44px 0 30px; }
+  .eyebrow{ font-size:11px; letter-spacing:3.5px; text-transform:uppercase; color:var(--or); opacity:.85; margin-bottom:14px; }
+  h1{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:42px; color:var(--or-clair); margin:0 0 14px; line-height:1.15; }
+  .tagline{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; opacity:.9; max-width:500px; margin:0 auto; line-height:1.6; }
+  .section-titre{ text-align:center; font-size:11px; letter-spacing:3.5px; text-transform:uppercase; color:var(--ivoire-dim); opacity:.65; margin:44px 0 18px; }
+
+  .ligne{ display:flex; align-items:center; gap:14px; border:1px solid rgba(200,169,110,.28); border-radius:14px; padding:16px 18px; margin-bottom:10px;
+    background:linear-gradient(180deg,rgba(200,169,110,.04),transparent 60%); }
+  .ligne .nom{ flex:1; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:20px; color:var(--or-clair); line-height:1.25; }
+  .ligne .prix{ font-size:14px; color:var(--ivoire-dim); white-space:nowrap; }
+  button{ font-family:'Raleway',sans-serif; cursor:pointer; }
+  .btn-petit{ background:transparent; color:var(--or-clair); border:1px solid rgba(200,169,110,.5); border-radius:999px; padding:8px 16px; font-size:12px; letter-spacing:1px; text-transform:uppercase; transition:all .25s; }
+  .btn-petit:hover{ background:rgba(200,169,110,.12); border-color:var(--or); }
+  .btn-petit.dedans{ opacity:.55; border-style:dashed; }
+  .retirer{ background:none; border:none; color:var(--ivoire-dim); opacity:.6; font-size:12px; text-decoration:underline; padding:4px; }
+  .retirer:hover{ opacity:1; }
+
+  #panier{ border:1px solid rgba(200,169,110,.45); border-radius:18px; padding:22px 20px 24px; background:rgba(200,169,110,.05); }
+  #panier .vide{ text-align:center; opacity:.75; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; padding:14px 0; }
+  .total{ display:flex; justify-content:space-between; align-items:baseline; margin:18px 4px 6px; font-size:15px; }
+  .total strong{ font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--or-clair); }
+  .note-code{ font-size:13px; line-height:1.6; color:var(--ivoire-dim); opacity:.85; margin:6px 4px 18px; }
+  #payer{ width:100%; background:var(--or); color:#1a1410; border:none; border-radius:999px; padding:15px 20px; font-size:13px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; transition:background .25s; }
+  #payer:hover:not(:disabled){ background:var(--or-clair); }
+  #payer:disabled{ opacity:.4; cursor:default; }
+  #message{ text-align:center; font-size:14px; color:#e8b4a8; min-height:20px; margin-top:12px; }
+  .mentions{ text-align:center; font-size:12.5px; line-height:1.7; color:var(--ivoire-dim); opacity:.7; margin-top:34px; }
+  .mentions a{ color:var(--or-clair); }
+  footer{ text-align:center; font-size:12px; letter-spacing:1.5px; color:var(--ivoire-dim); opacity:.4; margin-top:50px; }
+</style>
+</head>
+<body>
+<div class="conteneur">
+  <a class="retour" href="/">← Retour</a>
+  <header>
+    <div class="eyebrow">Ludmilla Énergie</div>
+    <h1>Mon panier</h1>
+    <p class="tagline">Choisis ce qui t'appelle. Si tu as un code, tu le saisiras à l'étape suivante, sur la page de paiement.</p>
+  </header>
+
+  <div id="panier" aria-live="polite"></div>
+
+  <div class="section-titre">Les oracles</div>
+  <div id="liste-oracles"></div>
+  <div class="section-titre">Les manifestes</div>
+  <div id="liste-manifestes"></div>
+  <div class="section-titre">Les tomes</div>
+  <div id="liste-tomes"></div>
+  <div class="section-titre">Le guide</div>
+  <div id="liste-guide"></div>
+
+  <p class="mentions">
+    Paiement sécurisé par Stripe. Les produits numériques sont envoyés par email dès le paiement validé.<br>
+    <a href="/conditions-generales.html">Conditions générales</a> · <a href="/remboursement.html">Remboursement</a>
+  </p>
+  <footer>Ludmilla Énergie</footer>
+</div>
+
+<script>
+/* Adresse du Worker « panier ». À remplacer par l'adresse réelle une fois le Worker déployé. */
+const WORKER_URL = 'https://panier-noel.ludmillaenergie.workers.dev';
+const CLE = 'panierNoel';
+
+/* Même liste et mêmes prix que le catalogue du Worker (le Worker reste seul juge du prix facturé). */
+const PRODUITS = {
+  traversee:     { nom:"Oracle de Traversée",                 prix:1700, groupe:"oracles" },
+  evidences:     { nom:"Oracle des Évidences",                prix:1700, groupe:"oracles" },
+  hemera:        { nom:"Oracle d'Héméra",                     prix:1700, groupe:"oracles" },
+  rester:        { nom:"Manifeste de la Traversée — Rester",  prix:800,  groupe:"manifestes" },
+  reunification: { nom:"Manifeste de la Réunification",       prix:800,  groupe:"manifestes" },
+  "ego-a-soi":   { nom:"Manifeste de l'Ego à Soi",            prix:800,  groupe:"manifestes" },
+  "tome1-pdf":   { nom:"Cesser de se contourner — Tome 1 (PDF)",          prix:1199, groupe:"tomes" },
+  "tome1-audio": { nom:"Cesser de se contourner — Tome 1 (PDF + audio)",  prix:2199, groupe:"tomes" },
+  "tome2-pdf":   { nom:"Continuer de se traverser — Tome 2 (PDF)",        prix:1599, groupe:"tomes" },
+  "tome2-audio": { nom:"Continuer de se traverser — Tome 2 (PDF + audio)",prix:2599, groupe:"tomes" },
+  guide:         { nom:"Ce qu'on attend de l'amour — guide (PDF)",        prix:1090, groupe:"guide" },
+};
+const euros = (c) => (c/100).toFixed(2).replace('.', ',') + ' €';
+
+function lire(){
+  try { const v = JSON.parse(localStorage.getItem(CLE) || '[]'); return Array.isArray(v) ? v.filter(k => PRODUITS[k]) : []; }
+  catch(e){ return []; }
+}
+function ecrire(liste){ try { localStorage.setItem(CLE, JSON.stringify(liste)); } catch(e){} }
+let panier = lire();
+/* Permet d'arriver depuis une page produit : panier.html?ajouter=hemera */
+const demande = new URLSearchParams(location.search).get('ajouter');
+if (demande && PRODUITS[demande] && !panier.includes(demande)) { panier.push(demande); ecrire(panier); }
+
+function basculer(cle){
+  panier = panier.includes(cle) ? panier.filter(k => k !== cle) : panier.concat(cle);
+  ecrire(panier); afficher();
+}
+
+function afficher(){
+  const zone = document.getElementById('panier');
+  zone.innerHTML = '';
+  if (panier.length === 0){
+    zone.innerHTML = '<div class="vide">Ton panier est vide pour l\'instant.</div>';
+  } else {
+    panier.forEach(k => {
+      const l = document.createElement('div'); l.className = 'ligne';
+      l.innerHTML = '<span class="nom"></span><span class="prix"></span><button class="retirer" type="button">Retirer</button>';
+      l.querySelector('.nom').textContent = PRODUITS[k].nom;
+      l.querySelector('.prix').textContent = euros(PRODUITS[k].prix);
+      l.querySelector('.retirer').addEventListener('click', () => basculer(k));
+      zone.appendChild(l);
+    });
+    const total = panier.reduce((s,k) => s + PRODUITS[k].prix, 0);
+    const t = document.createElement('div'); t.className = 'total';
+    t.innerHTML = '<span>Total avant code promo</span><strong></strong>';
+    t.querySelector('strong').textContent = euros(total);
+    zone.appendChild(t);
+    const n = document.createElement('p'); n.className = 'note-code';
+    n.textContent = 'Tu as un code ? Tu pourras le saisir sur la page de paiement : la réduction s\'y affichera avant que tu valides.';
+    zone.appendChild(n);
+  }
+  const b = document.createElement('button'); b.id = 'payer'; b.type = 'button'; b.textContent = 'Passer au paiement';
+  b.disabled = panier.length === 0; b.addEventListener('click', payer);
+  zone.appendChild(b);
+  const m = document.createElement('div'); m.id = 'message'; zone.appendChild(m);
+
+  ['oracles','manifestes','tomes','guide'].forEach(g => {
+    const cont = document.getElementById('liste-' + g); cont.innerHTML = '';
+    Object.entries(PRODUITS).filter(([,p]) => p.groupe === g).forEach(([k,p]) => {
+      const l = document.createElement('div'); l.className = 'ligne';
+      l.innerHTML = '<span class="nom"></span><span class="prix"></span><button class="btn-petit" type="button"></button>';
+      l.querySelector('.nom').textContent = p.nom;
+      l.querySelector('.prix').textContent = euros(p.prix);
+      const bt = l.querySelector('button'); const dedans = panier.includes(k);
+      bt.textContent = dedans ? 'Dans le panier' : 'Ajouter'; if (dedans) bt.classList.add('dedans');
+      bt.addEventListener('click', () => basculer(k));
+      cont.appendChild(l);
+    });
+  });
+}
+
+async function payer(){
+  const bouton = document.getElementById('payer'); const msg = document.getElementById('message');
+  msg.textContent = ''; bouton.disabled = true; bouton.textContent = 'Un instant…';
+  try {
+    const r = await fetch(WORKER_URL + '/creer-session', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ articles: panier }) });
+    const d = await r.json();
+    if (!r.ok || !d.url) throw new Error(d.erreur || 'erreur');
+    window.location.href = d.url;
+  } catch(e){
+    msg.textContent = 'Le paiement n\'a pas pu s\'ouvrir. Réessaie dans un instant, ou écris-moi si cela continue.';
+    bouton.disabled = false; bouton.textContent = 'Passer au paiement';
+  }
+}
+afficher();
+</script>
+</body>
+</html>
