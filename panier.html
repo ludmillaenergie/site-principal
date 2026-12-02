@@ -64,6 +64,11 @@
   <div id="liste-tomes"></div>
   <div class="section-titre">Le guide</div>
   <div id="liste-guide"></div>
+  <div class="section-titre">La collection complète</div>
+  <div id="liste-collection"></div>
+  <div class="section-titre">Les séances</div>
+  <div id="liste-seances"></div>
+  <p class="mentions" style="margin-top:22px">Le Passage et Le Repère sont des abonnements : ils se commandent à part, depuis <a href="/passage.html">Le Passage</a> et <a href="/le-repere.html">Le Repère</a>.</p>
 
   <p class="mentions">
     Paiement sécurisé par Stripe. Les produits numériques sont envoyés par email dès le paiement validé.<br>
@@ -90,6 +95,8 @@ const PRODUITS = {
   "tome2-pdf":   { nom:"Continuer de se traverser — Tome 2 (PDF)",        prix:1599, groupe:"tomes" },
   "tome2-audio": { nom:"Continuer de se traverser — Tome 2 (PDF + audio)",prix:2599, groupe:"tomes" },
   guide:         { nom:"Ce qu'on attend de l'amour — guide (PDF)",        prix:1090, groupe:"guide" },
+  collection:    { nom:"La collection complète — Tome 1 + Tome 2 + 2 audios", prix:3999, groupe:"collection" },
+  seance:        { nom:"Revenir à Soi — six séances en visio",            prix:33300, groupe:"seances" },
 };
 const euros = (c) => (c/100).toFixed(2).replace('.', ',') + ' €';
 
@@ -130,13 +137,18 @@ function afficher(){
     const n = document.createElement('p'); n.className = 'note-code';
     n.textContent = 'Tu as un code ? Tu pourras le saisir sur la page de paiement : la réduction s\'y affichera avant que tu valides.';
     zone.appendChild(n);
+    if (panier.includes('collection') || panier.includes('seance')){
+      const h = document.createElement('p'); h.className = 'note-code';
+      h.textContent = 'La collection complète et les séances sont déjà à leur tarif : les codes promo ne s\'y appliquent pas.';
+      zone.appendChild(h);
+    }
   }
   const b = document.createElement('button'); b.id = 'payer'; b.type = 'button'; b.textContent = 'Passer au paiement';
   b.disabled = panier.length === 0; b.addEventListener('click', payer);
   zone.appendChild(b);
   const m = document.createElement('div'); m.id = 'message'; zone.appendChild(m);
 
-  ['oracles','manifestes','tomes','guide'].forEach(g => {
+  ['oracles','manifestes','tomes','guide','collection','seances'].forEach(g => {
     const cont = document.getElementById('liste-' + g); cont.innerHTML = '';
     Object.entries(PRODUITS).filter(([,p]) => p.groupe === g).forEach(([k,p]) => {
       const l = document.createElement('div'); l.className = 'ligne';

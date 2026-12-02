@@ -53,7 +53,7 @@ const ETATS = {
       const bloc = document.createElement('div'); bloc.className = 'art';
       const nom = document.createElement('div'); nom.className = 'nom'; nom.textContent = a.nom; bloc.appendChild(nom);
       if (a.lien) {
-        const lien = document.createElement('a'); lien.className = 'dl'; lien.textContent = 'Télécharger';
+        const lien = document.createElement('a'); lien.className = 'dl'; lien.textContent = a.type === 'rendezvous' ? 'Prendre rendez-vous' : 'Télécharger';
         lien.href = a.lien; lien.target = '_blank'; lien.rel = 'noopener'; bloc.appendChild(lien);
       } else {
         const e = document.createElement('div'); e.className = 'etat'; e.textContent = ETATS[a.type] || ''; bloc.appendChild(e);
