@@ -204,7 +204,7 @@
     .intro{ font-size:17px; }
   }
 
-  .lettres{ max-width:440px; margin:30px auto 0; padding:20px 22px 16px; text-align:center;
+  .lettres{ max-width:440px; margin:0 auto 70px; padding:20px 22px 16px; text-align:center;
     border:1px solid rgba(200,169,110,.28); border-radius:12px; background:rgba(200,169,110,.05); }
   .lettres h2{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:24px; line-height:1.2; color:var(--or-clair); margin:0 0 6px; }
   .lettres p.lettres-texte{ font-size:14px; line-height:1.55; color:var(--ivoire-dim); margin:0 0 14px; }
@@ -222,7 +222,19 @@
   .lettres .lettres-msg.erreur{ color:#e8b4a8; }
   .lettres .lettres-mention{ font-size:11.5px; line-height:1.5; color:var(--ivoire-dim); opacity:.7; margin:4px 0 0; }
   .lettres .piege{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
-  @media (max-width:480px){ .lettres{ margin-top:24px; padding:18px 16px 14px; } .lettres button{ flex:1 1 100%; } }
+  @media (max-width:480px){ .lettres{ margin-top:0; padding:18px 16px 14px; } .lettres button{ flex:1 1 100%; } }
+
+  .menu{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 22px; margin:0 0 34px; }
+  .menu a{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ivoire-dim); text-decoration:none; padding:6px 0; border-bottom:1px solid transparent; transition:all .3s ease; }
+  .menu a:hover{ color:var(--or-clair); border-color:var(--or-clair); }
+  .noel-lien{ margin:22px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .noel-lien a{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ivoire); text-decoration:none; border:1px solid #b3122b; background:rgba(179,18,43,.18); padding:10px 20px; border-radius:999px; transition:all .3s ease; }
+  .noel-lien a:hover{ background:rgba(179,18,43,.35); }
+  .noel-lien span{ font-size:12.5px; color:var(--ivoire-dim); opacity:.85; }
+  html{ scroll-behavior:smooth; }
+  [id]{ scroll-margin-top:24px; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  @media (max-width:480px){ .menu{ gap:4px 16px; } .menu a{ font-size:10.5px; letter-spacing:1.6px; } }
 </style>
   <meta property="og:title" content="Ludmilla Énergie | Accompagnement psycho-énergétique et oracles">
 <meta property="og:description" content="Psycho-énergéticienne, accompagnement à distance. J'éclaire ce qui se cache derrière ce que tu crois être le problème.">
@@ -240,13 +252,66 @@
 <body>
   <div class="conteneur">
     <header>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#oracles">Oracles</a>
+        <a href="#ecrits">Les écrits</a>
+        <a href="#applications">Applications</a>
+        <a href="#seances">Séances</a>
+        <a href="/psycho-energeticienne.html">À propos</a>
+      </nav>
       <div class="signature">Ludmilla Énergie</div>
       <h1 class="intro">J'éclaire ce qui se cache derrière ce que tu crois être le problème.</h1>
       <p class="oracle-desc" style="max-width:480px; margin:14px auto 0; text-align:center;">Accompagnement psycho-énergétique à distance pour les périodes de perte de repères, de changement ou d'épuisement émotionnel.</p>
       <a class="lien-energie-jour" href="https://oree.ludmillaenergie.fr/">Orée · l’appli gratuite</a>
       <p style="margin:26px 0 0;"><a class="lien-univers" href="https://ludmillaenergie.github.io/energie-du-jour/">Découvrir l'énergie du jour gratuite</a></p>
       <p style="margin:14px 0 0;"><a class="lien-univers" href="/audio-gratuit.html">Recevoir un audio gratuit</a></p>
-      <section class="lettres" aria-labelledby="lettres-titre">
+      <p class="noel-lien" id="noel-lien"><a href="#oracles">Voir les créations de Noël</a><span>−30&nbsp;% avec le code NOEL30, jusqu’au 25 décembre</span></p>
+    </header>
+
+    <div class="section-titre" id="oracles">Les Oracles</div>
+    <div class="oracles">
+      <div class="oracles-choix">Évidences regarde ce qui se passe entre toi et les autres. Traversée regarde ce qui se passe en toi.</div>
+      <a class="oracle-carte" href="oracle-evidences.html">
+        <div class="oracle-nom">Oracle des Évidences</div>
+        <div class="oracle-desc">34 cartes pour comprendre ce qui se joue dans tes liens avec les autres. 17€.</div>
+        <div class="oracle-fleche">Découvrir →</div>
+      </a>
+      <a class="oracle-carte" href="oracle-traversee.html">
+        <div class="oracle-nom">Oracle de Traversée</div>
+        <div class="oracle-desc">34 cartes pour traverser une blessure et rencontrer la guérison. 17€.</div>
+        <div class="oracle-fleche">Découvrir →</div>
+      </a>
+      <a class="oracle-carte" href="oracle-hemera.html">
+        <div class="oracle-nom">Oracle d'Héméra</div>
+        <div class="oracle-desc">36 cartes prédictives sur l'amour, entre Aube, Zénith, Crépuscule et Nuit. Trois voix pour éclairer ce qui vient. 17€.</div>
+        <div class="oracle-fleche">Découvrir →</div>
+      </a>
+    </div>
+
+    <div class="section-titre" id="ecrits">Les écrits</div>
+    <div class="oracles">
+      <a class="oracle-carte carte-cqsj" href="ce-quon-attend-de-lamour.html">
+        <div class="cqsj-marque">Ce qui se joue</div>
+        <div class="oracle-nom">Ce qu’on attend de l’amour</div>
+        <div class="oracle-accroche">Ce qu’on croit évident quand on aime.</div>
+        <div class="oracle-desc">Un guide numérique de 39 pages pour comprendre les attentes, souvent silencieuses, qui se jouent dans une relation amoureuse. PDF, 10,90€.</div>
+        <div class="oracle-fleche">Découvrir le guide →</div>
+      </a>
+      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/manifestes">
+        <div class="oracle-nom">Manifestes</div>
+        <div class="oracle-accroche">Trois textes pour mettre des mots sur ce que tu ressens déjà.</div>
+        <div class="oracle-desc">Rester, Manifeste de la Réunification, De l'Ego au Soi — trois manifestes en PDF et audio, pour les moments où comprendre ne suffit plus à avancer. 8€ chacun.</div>
+        <div class="oracle-fleche">Découvrir →</div>
+      </a>
+      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/livres">
+        <div class="oracle-nom">Livres</div>
+        <div class="oracle-accroche">Deux tomes pour celles et ceux qui ont déjà beaucoup cheminé.</div>
+        <div class="oracle-desc">Cesser de se contourner et Continuer de se traverser, en PDF, avec ou sans audio, pour quand comprendre ne suffit plus. À partir de 11,99€.</div>
+        <div class="oracle-fleche">Découvrir →</div>
+      </a>
+    </div>
+
+      <section class="lettres" id="lettres" aria-labelledby="lettres-titre">
         <h2 id="lettres-titre">Les lettres de Ludmilla</h2>
         <p class="lettres-texte">J’écris sur nos liens, nos silences et ce qu’on garde pour soi.</p>
         <form id="lettres-form" method="POST" action="https://77fbcfa3.sibforms.com/serve/MUIFAA1B8njStOI6I80viv40sD6uAxF9927makc3rQpUS4-Og2pEfaYbfczpJ5IrdGaTGRBI3q0dmBp5OwvdFZXQ7N5ZrJOlK8slZuUUxnyifNpruS_F2dyRozVyR7TazX56AW01Ma64umHso3eDTkpxKXJS2w110xXsMGnAWrB3dpEjOp88mpHhyGscG9VPyZzKcF-AHl0FPSDGMA==" novalidate>
@@ -259,55 +324,13 @@
         <p class="lettres-msg" id="lettres-msg" role="status" aria-live="polite"></p>
         <p class="lettres-mention">Un email de temps en temps. Aucun engagement, aucune revente de données.</p>
       </section>
-    </header>
 
-    <div class="section-titre">L'Accompagnement</div>
+    <div class="section-titre" id="applications">Les applications</div>
     <div class="oracles">
       <a class="oracle-carte" href="/le-repere.html">
         <div class="oracle-nom">Le Repère</div>
         <div class="oracle-accroche">Chaque jour, une lecture qui part de toi.</div>
-        <div class="oracle-desc">Le Repère croise ton thème de naissance, ton Design Humain, tes Gene Keys et ta numérologie pour t'aider à comprendre ce que tu vis et avancer dans la direction qui est juste pour toi.</div>
-        <div class="oracle-fleche">Découvrir →</div>
-      </a>
-    </div>
-
-    <div class="section-titre">Les Oracles</div>
-    <div class="oracles">
-      <div class="oracles-choix">Traversée regarde ce qui se passe en toi. Évidences regarde ce qui se passe entre toi et les autres.</div>
-      <a class="oracle-carte" href="oracle-traversee.html">
-        <div class="oracle-nom">Oracle de Traversée</div>
-        <div class="oracle-desc">34 cartes pour traverser une blessure et rencontrer la guérison. 17€.</div>
-        <div class="oracle-fleche">Découvrir →</div>
-      </a>
-      <a class="oracle-carte" href="oracle-evidences.html">
-        <div class="oracle-nom">Oracle des Évidences</div>
-        <div class="oracle-desc">34 cartes pour comprendre ce qui se joue dans tes liens avec les autres. 17€.</div>
-        <div class="oracle-fleche">Découvrir →</div>
-      </a>
-      <a class="oracle-carte" href="oracle-hemera.html">
-        <div class="oracle-nom">Oracle d'Héméra</div>
-        <div class="oracle-desc">36 cartes prédictives sur l'amour, entre Aube, Zénith, Crépuscule et Nuit. Trois voix pour éclairer ce qui vient.</div>
-        <div class="oracle-fleche">Découvrir →</div>
-      </a>
-    </div>
-
-    <div class="section-titre">Les relations amoureuses</div>
-    <div class="oracles">
-      <a class="oracle-carte carte-cqsj" href="ce-quon-attend-de-lamour.html">
-        <div class="cqsj-marque">Ce qui se joue</div>
-        <div class="oracle-nom">Ce qu’on attend de l’amour</div>
-        <div class="oracle-accroche">Ce qu’on croit évident quand on aime.</div>
-        <div class="oracle-desc">Un guide numérique de 39 pages pour comprendre les attentes, souvent silencieuses, qui se jouent dans une relation amoureuse. PDF, 10,90€.</div>
-        <div class="oracle-fleche">Découvrir le guide →</div>
-      </a>
-    </div>
-
-    <div class="section-titre">Aller Plus Loin</div>
-    <div class="oracles">
-      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/seances">
-        <div class="oracle-nom">Séances individuelles</div>
-        <div class="oracle-accroche">Revenir à Soi — 6 semaines pour cesser de se contourner.</div>
-        <div class="oracle-desc">Un accompagnement individuel en visio, pour voir clairement ce que tu ressens vraiment et ce que tu continues à éviter. 6 séances · 333€.</div>
+        <div class="oracle-desc">Le Repère croise ton thème de naissance, ton Design Humain, tes Gene Keys et ta numérologie pour t'aider à comprendre ce que tu vis et avancer dans la direction qui est juste pour toi. Avant-goût gratuit, puis 7,90€/mois, sans engagement.</div>
         <div class="oracle-fleche">Découvrir →</div>
       </a>
       <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/passage">
@@ -316,16 +339,14 @@
         <div class="oracle-desc">Un espace qui garde le fil de ton chemin, à ton rythme, entre deux accompagnements ou en dehors de tout accompagnement. 20€/mois, sans engagement.</div>
         <div class="oracle-fleche">Découvrir →</div>
       </a>
-      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/manifestes">
-        <div class="oracle-nom">Manifestes</div>
-        <div class="oracle-accroche">Trois textes pour mettre des mots sur ce que tu ressens déjà.</div>
-        <div class="oracle-desc">Rester, Manifeste de la Réunification, De l'Ego au Soi — trois manifestes en PDF et audio, pour les moments où comprendre ne suffit plus à avancer. 8€ chacun.</div>
-        <div class="oracle-fleche">Découvrir →</div>
-      </a>
-      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/livres">
-        <div class="oracle-nom">Livres</div>
-        <div class="oracle-accroche">Deux tomes pour celles et ceux qui ont déjà beaucoup cheminé.</div>
-        <div class="oracle-desc">Cesser de se contourner et Continuer de se traverser, en PDF, avec ou sans audio, pour quand comprendre ne suffit plus. À partir de 11,99€.</div>
+    </div>
+
+    <div class="section-titre" id="seances">Accompagnement individuel</div>
+    <div class="oracles">
+      <a class="oracle-carte" href="https://suivi-clics.ludmillaenergie.workers.dev/seances">
+        <div class="oracle-nom">Séances individuelles</div>
+        <div class="oracle-accroche">Revenir à Soi — 6 semaines pour cesser de se contourner.</div>
+        <div class="oracle-desc">Un accompagnement individuel en visio, pour voir clairement ce que tu ressens vraiment et ce que tu continues à éviter. 6 séances · 333€.</div>
         <div class="oracle-fleche">Découvrir →</div>
       </a>
     </div>
@@ -351,6 +372,7 @@
 <script src="/bandeau-noel.js" defer></script>
 
 <script>
+(function(){ var n=document.getElementById('noel-lien'); if(n && Date.now() >= new Date('2026-12-26T00:00:00+01:00').getTime()) n.style.display='none'; })();
 (function(){
   var f=document.getElementById('lettres-form'); if(!f) return;
   var msg=document.getElementById('lettres-msg'), btn=f.querySelector('button');
