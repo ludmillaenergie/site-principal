@@ -203,6 +203,25 @@
     .signature{ font-size:42px; }
     .intro{ font-size:17px; }
   }
+
+  .lettres{ max-width:440px; margin:30px auto 0; padding:20px 22px 16px; text-align:center;
+    border:1px solid rgba(200,169,110,.28); border-radius:12px; background:rgba(200,169,110,.05); }
+  .lettres h2{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:24px; line-height:1.2; color:var(--or-clair); margin:0 0 6px; }
+  .lettres p.lettres-texte{ font-size:14px; line-height:1.55; color:var(--ivoire-dim); margin:0 0 14px; }
+  .lettres form{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0; }
+  .lettres input[type=email]{ flex:1 1 200px; min-width:0; box-sizing:border-box; font:400 14px 'Raleway', sans-serif; color:var(--ivoire);
+    background:rgba(9,7,10,.55); border:1px solid rgba(200,169,110,.45); border-radius:999px; padding:11px 16px; }
+  .lettres input[type=email]::placeholder{ color:var(--ivoire-dim); opacity:.7; }
+  .lettres input[type=email]:focus{ outline:none; border-color:var(--or-clair); }
+  .lettres button{ flex:0 0 auto; font:600 12px 'Raleway', sans-serif; letter-spacing:1.5px; text-transform:uppercase; color:#09070a;
+    background:var(--or); border:0; border-radius:999px; padding:12px 20px; cursor:pointer; }
+  .lettres button:hover{ background:var(--or-clair); }
+  .lettres button:disabled{ opacity:.55; cursor:default; }
+  .lettres .lettres-msg{ min-height:18px; font-size:13px; line-height:1.4; margin:8px 0 0; color:var(--or-clair); }
+  .lettres .lettres-msg.erreur{ color:#e8b4a8; }
+  .lettres .lettres-mention{ font-size:11.5px; line-height:1.5; color:var(--ivoire-dim); opacity:.7; margin:4px 0 0; }
+  .lettres .piege{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  @media (max-width:480px){ .lettres{ margin-top:24px; padding:18px 16px 14px; } .lettres button{ flex:1 1 100%; } }
 </style>
   <meta property="og:title" content="Ludmilla Énergie | Accompagnement psycho-énergétique et oracles">
 <meta property="og:description" content="Psycho-énergéticienne, accompagnement à distance. J'éclaire ce qui se cache derrière ce que tu crois être le problème.">
@@ -226,6 +245,19 @@
       <a class="lien-energie-jour" href="https://oree.ludmillaenergie.fr/">Orée · l’appli gratuite</a>
       <p style="margin:26px 0 0;"><a class="lien-univers" href="https://ludmillaenergie.github.io/energie-du-jour/">Découvrir l'énergie du jour gratuite</a></p>
       <p style="margin:14px 0 0;"><a class="lien-univers" href="/audio-gratuit.html">Recevoir un audio gratuit</a></p>
+      <section class="lettres" aria-labelledby="lettres-titre">
+        <h2 id="lettres-titre">Les lettres de Ludmilla</h2>
+        <p class="lettres-texte">J’écris sur nos liens, nos silences et ce qu’on garde pour soi.</p>
+        <form id="lettres-form" method="POST" action="https://77fbcfa3.sibforms.com/serve/MUIFAA1B8njStOI6I80viv40sD6uAxF9927makc3rQpUS4-Og2pEfaYbfczpJ5IrdGaTGRBI3q0dmBp5OwvdFZXQ7N5ZrJOlK8slZuUUxnyifNpruS_F2dyRozVyR7TazX56AW01Ma64umHso3eDTkpxKXJS2w110xXsMGnAWrB3dpEjOp88mpHhyGscG9VPyZzKcF-AHl0FPSDGMA==" novalidate>
+          <label for="lettres-email" class="piege">Ton adresse e-mail</label>
+          <input type="email" id="lettres-email" name="EMAIL" placeholder="Ton adresse e-mail" autocomplete="email" required>
+          <input type="text" name="email_address_check" value="" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="locale" value="fr">
+          <button type="submit">Recevoir les lettres</button>
+        </form>
+        <p class="lettres-msg" id="lettres-msg" role="status" aria-live="polite"></p>
+        <p class="lettres-mention">Un email de temps en temps. Aucun engagement, aucune revente de données.</p>
+      </section>
     </header>
 
     <div class="section-titre">L'Accompagnement</div>
@@ -316,4 +348,25 @@
 <script src="/phare-consentement.js" defer></script>
 <script src="/panier-icone.js" defer></script>
 <script src="/bandeau-noel.js" defer></script>
+
+<script>
+(function(){
+  var f=document.getElementById('lettres-form'); if(!f) return;
+  var msg=document.getElementById('lettres-msg'), btn=f.querySelector('button');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var mail=f.EMAIL.value.trim();
+    msg.className='lettres-msg';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ msg.className='lettres-msg erreur'; msg.textContent='Cette adresse e-mail ne semble pas valide.'; return; }
+    btn.disabled=true; msg.textContent='Un instant…';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok && x.d.success!==false){ f.style.display='none'; msg.textContent='Merci. Un e-mail de confirmation vient de t’être envoyé : pense à regarder tes courriers indésirables.'; }
+        else { throw new Error('refus'); }
+      })
+      .catch(function(){ btn.disabled=false; msg.className='lettres-msg erreur'; msg.textContent='L’inscription n’a pas pu aboutir. Réessaie dans un instant.'; });
+  });
+})();
+</script>
 </body></html>
