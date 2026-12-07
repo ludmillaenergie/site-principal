@@ -217,7 +217,8 @@
     background:var(--or); border:0; border-radius:999px; padding:12px 20px; cursor:pointer; }
   .lettres button:hover{ background:var(--or-clair); }
   .lettres button:disabled{ opacity:.55; cursor:default; }
-  .lettres .lettres-msg{ min-height:18px; font-size:13px; line-height:1.4; margin:8px 0 0; color:var(--or-clair); }
+  .lettres .lettres-msg{ font-size:13px; line-height:1.4; margin:8px 0 0; color:var(--or-clair); }
+  .lettres .lettres-msg:empty{ display:none; }
   .lettres .lettres-msg.erreur{ color:#e8b4a8; }
   .lettres .lettres-mention{ font-size:11.5px; line-height:1.5; color:var(--ivoire-dim); opacity:.7; margin:4px 0 0; }
   .lettres .piege{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
